@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Namaz essentials</title>
+<meta name="claude:search" content="A beginner's guide to namaz (salah). A colour-coded table lists every rakat of Fajr, Zuhr, Asr, Maghrib and Isha; tapping a rakat shows its steps with the words in English spelling on one side and a drawing of the body position on the other. Plus buttons open extra sunnah duas such as Sana, Durood, Dua Masura and Dua Qunoot. Includes odhu (wudu) steps and optional meanings in English, Bangla, Hindi and Urdu.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;700&family=Anek+Bangla:wght@400;500&family=Anek+Devanagari:wght@400;500&family=Noto+Nastaliq+Urdu&display=swap">
+<style>
+/* VOICE calm, everyday learning
+   IDEA a prayer mat: every position is drawn on the same mat, under the same arch
+   PICTURE the rakat table, then one large drawing per step
+   COLOUR white, mat red; green, yellow and grey are kept for importance only
+   TYPE Anek Latin with its Bangla and Devanagari siblings
+   LAYOUT red band, table, then steps: words left, position right; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1315);--ink:light-dark(#2a171b,#f6eae8);--soft:light-dark(#6a5357,#c5adaf);--line:light-dark(#e6d9d7,#453236);--mat:light-dark(#8c2137,#7d2036);--link:light-dark(#8c2137,#ff9fae);--wall:light-dark(#f6e8e3,#38252a);--arch:light-dark(#fff8f4,#4a3238);
+--g:light-dark(#1b8a4b,#2c9c5b);--y:#f7c928;--n:light-dark(#d5d3d3,#716a6c);--nt:light-dark(#2a171b,#fff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Anek Latin","Anek Bangla","Anek Devanagari",system-ui,sans-serif;overflow-x:clip}
+.band{padding-inline:max(16px,calc((100vw - 1120px)/2),4vw)}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.08;letter-spacing:-.015em;text-wrap:balance}h2{font-size:34px}h3{font-size:21px;line-height:1.25}
+a{color:var(--link)}:focus-visible{outline:3px solid var(--link);outline-offset:3px}h2:focus{outline:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--mat);color:#fff;display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:end}
+header h1{font-size:clamp(34px,5vw,48px);padding-block:30px 26px}
+#row{display:flex;justify-content:flex-end;height:112px}#row svg{height:112px;width:auto;margin-inline:-12px}
+#row .scene{display:none}
+@media(max-width:600px){header{grid-template-columns:1fr;gap:0}header h1{padding-block:22px 4px}#row{justify-content:space-between;height:82px}#row svg{height:82px;margin-inline:-14px}}
+</style>
+<header class="band"><h1>Namaz essentials</h1><div id="row" aria-hidden="true"></div></header>
+
+<style>
+#table{padding-block:24px 36px}
+.odhu{display:inline-flex;align-items:center;gap:10px;min-height:48px;font-size:26px;font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}
+.odhu svg{width:20px;height:26px}.first{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}.first span{color:var(--soft)}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th{font-weight:500;text-align:start;font-size:15px;color:var(--soft);padding:8px 8px 8px 0;vertical-align:bottom;line-height:1.2}
+td,tbody th{border-top:1px solid var(--line);padding:11px 8px 11px 0;vertical-align:middle}
+tbody th{color:var(--ink);font-size:21px;font-weight:700;line-height:1.15}tbody th small{display:block;font-size:14px;font-weight:400;color:var(--soft);margin-top:3px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.c{display:grid;place-items:center;width:44px;height:44px;border-radius:8px;font-weight:700;font-size:18px;text-decoration:none;transition:transform .12s}
+.c:hover{transform:translateY(-2px)}
+.g{background:var(--g);color:#fff}.y{background:var(--y);color:#2a171b}.n{background:var(--n);color:var(--nt)}
+.c[aria-current]{box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:16px;font-size:16px}.key span{display:flex;align-items:center;gap:8px}.key i{width:20px;height:20px;border-radius:5px;flex:none}
+@media(min-width:601px) and (max-width:960px){.chips{width:80px}.c{width:38px}td{padding-right:4px}tbody th small{font-size:13px}}
+@media(max-width:600px){thead{display:none}table,tbody{display:block}tr{display:block;border-top:1px solid var(--line);padding-block:12px}tbody th{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border:0;padding:0 0 4px}tbody th small{margin:0;text-align:end}td{display:flex;align-items:center;border:0;padding:4px 0}td:empty{display:none}td::before{content:attr(data-l);flex:1;font-size:16px}.chips{width:auto}}
+</style>
+<section id="table" class="band" aria-label="Rakats of each waqt">
+<div class="first"><a class="odhu c0" href="#odhu" data-go="odhu"><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M10 1C14 8 19 12 19 17a9 8.500 0 0 1-18 0C1 12 6 8 10 1Z" fill="#2f8fc4"/></svg>Odhu</a><span>Wash first, then tap a rakat to see its steps.</span></div>
+<table><thead><tr><th>Waqt</th><th>Sunnah before</th><th>Fard</th><th>Sunnah after</th><th>Nafl</th><th>Witr</th><th>Nafl after Witr</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="key"><span><i class="g"></i>Mandatory: Fard, and Witr (wajib)</span><span><i class="y"></i>Semi-mandatory: Sunnah muakkadah</span><span><i class="n"></i>Less mandatory: optional Sunnah and Nafl</span></div>
+</section>
+
+<style>
+#view{border-top:6px solid var(--mat);padding-block:30px 20px;scroll-margin-top:0}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:end}
+.top p{color:var(--soft);margin-top:6px;max-width:62ch}
+fieldset{border:0;padding:0;margin:0}legend{padding:0;font-size:15px;color:var(--soft);margin-bottom:4px}
+.seg{display:flex;border:1px solid var(--soft);border-radius:9px;overflow:hidden;width:max-content;max-width:100%}
+.seg label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 13px;font-size:16px;cursor:pointer;white-space:nowrap}
+.seg label+label{border-inline-start:1px solid var(--line)}.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg label:has(:checked){background:var(--ink);color:var(--bg)}.seg label:has(:focus-visible){outline:3px solid var(--link);outline-offset:-4px}
+.tabs{display:flex;gap:10px;align-items:center;margin-top:18px}.tabs b{font-weight:500;color:var(--soft)}
+#steps{list-style:none;margin:22px 0 0;padding:0}
+#steps li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);grid-template-areas:"h p" "w p";grid-template-rows:auto 1fr;gap:10px 40px;padding-block:24px;border-top:1px solid var(--line)}
+.h{grid-area:h;display:grid;grid-template-columns:34px 1fr;gap:2px 10px}.h>b{font-size:21px;line-height:1.25;color:var(--link)}.h p{grid-column:2;color:var(--soft);max-width:56ch}
+.w{grid-area:w;padding-inline-start:44px}.p{grid-area:p;align-self:start}.p svg{display:block;width:100%;border-radius:12px;background:var(--wall)}
+.say+.say{margin-top:14px}.when{font-size:15px;color:var(--soft)}
+.ln{font-size:21px;font-weight:500;line-height:1.4;padding-block:3px}.ln small{display:block;font-size:16px;font-weight:400;color:var(--soft);line-height:1.5;margin-bottom:5px}
+.ln small[lang=ur]{font-family:"Noto Nastaliq Urdu",serif;line-height:2.3;text-align:right}
+.ex{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:12px;padding:0 14px 0 0;border:0;background:none;color:var(--ink);font-family:inherit;font-size:18px;font-weight:700;line-height:1.25;text-align:start;cursor:pointer}
+.ex i{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;flex:none}.ex i::before{content:"";width:16px;height:3px;background:currentColor;grid-area:1/1}.ex i::after{content:"";width:3px;height:16px;background:currentColor;grid-area:1/1}.ex[aria-expanded=true] i::after{display:none}
+.ex small{font-size:15px;font-weight:400;color:var(--soft)}.ex:hover span{text-decoration:underline;text-underline-offset:4px}
+.xp{background:var(--wall);border-radius:10px;padding:12px 16px;margin:6px 0 4px}.xp p+.say{margin-top:8px}.xp p{font-size:16px;color:var(--soft)}.ex+.say,.xp+.say{margin-top:16px}
+.fg{display:none}.finger .fg{display:inline}#all{margin:0}.bar{display:flex;flex-wrap:wrap;gap:6px 32px;align-items:center;justify-content:space-between;margin-top:14px}.bar .tabs{margin:0}
+.tag{display:inline-block;font-size:14px;font-weight:700;border-radius:6px;padding:1px 9px;margin-inline-start:8px;vertical-align:2px}
+nav{display:flex;flex-wrap:wrap;gap:12px;padding-block:20px;border-top:1px solid var(--line)}
+nav a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:9px;font-weight:700;text-decoration:none;border:1px solid var(--soft);color:var(--ink)}nav a.go{background:var(--mat);color:#fff;border-color:var(--mat)}
+@media(max-width:860px){#steps li{grid-template-columns:minmax(0,1fr) minmax(0,250px);column-gap:22px}}
+@media(max-width:600px){h2{font-size:29px}#steps li{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "p" "w";gap:12px}.w{padding:0}.p svg{max-height:210px}.seg label{padding:0 10px}nav a{flex:1 1 100%;justify-content:center}nav a.go{order:-1}}
+</style>
+<main id="view" class="band">
+<div class="top"><div><h2 id="vt" tabindex="-1"></h2><p id="vs"></p></div>
+<fieldset id="mean"><legend>Show meaning</legend><div class="seg" id="seg"></div></fieldset></div>
+<div class="bar"><div class="tabs" id="tabs"></div><button class="ex" id="all" type="button"><i class="y"></i><span></span></button></div>
+<ol id="steps"></ol>
+<nav id="next" aria-label="Next and previous"></nav>
+</main>
+
+<style>
+footer{background:var(--wall);padding-block:32px 40px;margin-top:20px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}footer h3{margin-bottom:8px}footer ul{margin:0;padding-inline-start:20px}footer li{margin-bottom:6px}
+.small{font-size:15px;color:var(--soft);margin-top:24px;max-width:80ch}
+@media(max-width:600px){.two{grid-template-columns:1fr}}
+</style>
+<footer class="band">
+<div class="two"><div><h3>Before every namaz</h3><ul><li>The time of that waqt has started.</li><li>You have done odhu.</li><li>Your body, clothes and place are clean.</li><li>You are covered. Men: at least navel to knees. Women: everything except face, hands and feet.</li><li>You are facing the Qibla (the Kaaba in Makkah).</li></ul></div>
+<div><h3>Good to know</h3><ul><li>Learn the words before you pray. In the Hanafi school, reading from a screen during namaz breaks it.</li><li>Move your tongue and whisper. Saying the words only in your mind does not count.</li><li>Be still for a moment in every position.</li><li>The short phrases in bowing, sajda and while moving are sunnah. If you forget one, your namaz still counts.</li><li>Everything behind a + button is extra. Your namaz is valid without it in the Hanafi school. In the Shafi'i school, Durood in the final sitting is required.</li><li>On Friday, men pray 2 rakat Jumuah behind the imam in place of the 4 Fard of Zuhr.</li></ul></div></div>
+<p class="small">This guide follows the Hanafi school, for someone praying alone. Other schools differ in some details. The drawings show the men's posture; in this school women keep the limbs closer to the body in ruku, sajda and sitting. Ask a local imam or teacher to listen to your pronunciation once, since English spelling is only close to the Arabic sounds.</p>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+/* ---------- words: [English spelling, English, Bangla, Hindi, Urdu] ---------- */
+const W={
+takbir:[["Allaahu Akbar","Allah is the Greatest","আল্লাহ সবচেয়ে মহান","अल्लाह सबसे बड़ा है","اللہ سب سے بڑا ہے"]],
+fatiha:[
+["Bismillaahir Rahmaanir Raheem","In the name of Allah, the Most Gracious, the Most Merciful","পরম করুণাময়, অতি দয়ালু আল্লাহর নামে","अल्लाह के नाम से, जो बड़ा मेहरबान, निहायत रहम वाला है","اللہ کے نام سے جو بڑا مہربان، نہایت رحم والا ہے"],
+["Alhamdu lillaahi Rabbil 'aalameen","All praise is for Allah, Lord of all the worlds","সকল প্রশংসা আল্লাহর, যিনি সারা জাহানের রব","सारी तारीफ़ अल्लाह के लिए है, जो सारे जहानों का रब है","تمام تعریفیں اللہ کے لیے ہیں جو تمام جہانوں کا رب ہے"],
+["Ar-Rahmaanir-Raheem","The Most Gracious, the Most Merciful","যিনি পরম করুণাময়, অতি দয়ালু","बड़ा मेहरबान, निहायत रहम वाला","بڑا مہربان، نہایت رحم والا"],
+["Maaliki yawmid-deen","Master of the Day of Judgement","যিনি বিচার দিনের মালিক","बदले के दिन का मालिक","بدلے کے دن کا مالک"],
+["Iyyaaka na'budu wa iyyaaka nasta'een","You alone we worship, and You alone we ask for help","আমরা শুধু তোমারই ইবাদত করি এবং শুধু তোমারই কাছে সাহায্য চাই","हम तेरी ही इबादत करते हैं और तुझ ही से मदद माँगते हैं","ہم تیری ہی عبادت کرتے ہیں اور تجھ ہی سے مدد مانگتے ہیں"],
+["Ihdinas-siraatal-mustaqeem","Guide us to the straight path","আমাদের সরল পথ দেখাও","हमें सीधा रास्ता दिखा","ہمیں سیدھا راستہ دکھا"],
+["Siraatal-lazeena an'amta 'alayhim","The path of those You have blessed","তাদের পথ, যাদের তুমি অনুগ্রহ করেছ","उन लोगों का रास्ता जिन पर तूने इनाम किया","ان لوگوں کا راستہ جن پر تو نے انعام کیا"],
+["Ghayril-maghdoobi 'alayhim wa lad-daalleen","Not of those who earned anger, nor of those who went astray","তাদের পথ নয়, যাদের ওপর গজব পড়েছে এবং যারা পথভ্রষ্ট","उनका नहीं जिन पर ग़ज़ब हुआ, और न भटके हुओं का","ان کا نہیں جن پر غضب ہوا اور نہ گمراہوں کا"],
+["Aameen","O Allah, accept","হে আল্লাহ, কবুল করো","ऐ अल्लाह, क़बूल कर","اے اللہ، قبول فرما"]],
+kawthar:[
+["Innaa a'taynaakal-kawthar","We have surely given you abundant good (al-Kawthar)","নিশ্চয়ই আমি তোমাকে কাওসার দান করেছি","बेशक हमने तुम्हें कौसर अता किया","بے شک ہم نے آپ کو کوثر عطا کیا"],
+["Fasalli li Rabbika wanhar","So pray to your Lord and sacrifice","তাই তোমার রবের জন্য নামাজ পড়ো এবং কুরবানি করো","तो अपने रब के लिए नमाज़ पढ़ो और क़ुर्बानी करो","پس اپنے رب کے لیے نماز پڑھیے اور قربانی کیجیے"],
+["Inna shaani'aka huwal-abtar","It is the one who hates you who is cut off","নিশ্চয়ই তোমার শত্রুই নির্বংশ","बेशक तुम्हारा दुश्मन ही बेनाम-ओ-निशान है","بے شک آپ کا دشمن ہی بے نام و نشان ہے"]],
+ikhlas:[
+["Qul huwallaahu ahad","Say: He is Allah, the One","বলো, তিনি আল্লাহ, এক ও অদ্বিতীয়","कहो, वह अल्लाह एक है","کہہ دیجیے، وہ اللہ ایک ہے"],
+["Allaahus-samad","Allah, whom all depend on","আল্লাহ কারও মুখাপেক্ষী নন, সবাই তাঁর মুখাপেক্ষী","अल्लाह बेनियाज़ है, सब उसके मोहताज हैं","اللہ بے نیاز ہے، سب اس کے محتاج ہیں"],
+["Lam yalid wa lam yoolad","He has no child, and He was not born","তিনি কাউকে জন্ম দেননি, তাঁকেও কেউ জন্ম দেয়নি","न उसकी कोई औलाद है, न वह किसी की औलाद है","نہ اس کی کوئی اولاد ہے، نہ وہ کسی کی اولاد ہے"],
+["Wa lam yakul-lahoo kufuwan ahad","And no one is equal to Him","এবং তাঁর সমান কেউ নেই","और कोई उसके बराबर का नहीं","اور کوئی اس کے برابر کا نہیں"]],
+ruku:[["Subhaana Rabbiyal 'Azeem","Glory to my Lord, the Magnificent","আমার মহান রবের পবিত্রতা ঘোষণা করছি","पाक है मेरा रब, बड़ी अज़मत वाला","پاک ہے میرا رب، عظمت والا"]],
+rise:[["Sami'allaahu liman hamidah","Allah hears the one who praises Him","যে আল্লাহর প্রশংসা করে, আল্লাহ তা শোনেন","अल्लाह ने उसकी सुन ली जिसने उसकी तारीफ़ की","اللہ نے اس کی سن لی جس نے اس کی تعریف کی"]],
+hamd:[["Rabbanaa lakal hamd","Our Lord, all praise is Yours","হে আমাদের রব, সকল প্রশংসা তোমারই","ऐ हमारे रब, सारी तारीफ़ तेरे ही लिए है","اے ہمارے رب، تمام تعریف تیرے ہی لیے ہے"]],
+sajda:[["Subhaana Rabbiyal A'laa","Glory to my Lord, the Most High","আমার সর্বোচ্চ রবের পবিত্রতা ঘোষণা করছি","पाक है मेरा रब, सबसे बुलंद","پاک ہے میرا رب، سب سے بلند"]],
+tash:[
+["At-tahiyyaatu lillaahi was-salawaatu wat-tayyibaat","All greetings, prayers and good things are for Allah","সকল সম্মান, ইবাদত ও পবিত্র বিষয় আল্লাহর জন্য","तमाम सलामी, इबादतें और पाक चीज़ें अल्लाह के लिए हैं","تمام آداب، عبادتیں اور پاکیزہ چیزیں اللہ کے لیے ہیں"],
+["As-salaamu 'alayka ayyuhan-nabiyyu wa rahmatullaahi wa barakaatuh","Peace be on you, O Prophet, and Allah's mercy and blessings","হে নবী, আপনার ওপর শান্তি, আল্লাহর রহমত ও বরকত বর্ষিত হোক","ऐ नबी, आप पर सलाम हो और अल्लाह की रहमत और बरकतें","اے نبی، آپ پر سلام ہو اور اللہ کی رحمت اور برکتیں"],
+["As-salaamu 'alaynaa wa 'alaa 'ibaadillaahis-saaliheen","Peace be on us and on the righteous servants of Allah","আমাদের ওপর এবং আল্লাহর নেক বান্দাদের ওপর শান্তি হোক","सलाम हो हम पर और अल्लाह के नेक बंदों पर","سلام ہو ہم پر اور اللہ کے نیک بندوں پر"],
+["Ash-hadu al-laa ilaaha illallaah","I bear witness that there is no god but Allah","আমি সাক্ষ্য দিচ্ছি, আল্লাহ ছাড়া কোনো উপাস্য নেই","मैं गवाही देता हूँ कि अल्लाह के सिवा कोई माबूद नहीं","میں گواہی دیتا ہوں کہ اللہ کے سوا کوئی معبود نہیں"],
+["Wa ash-hadu anna Muhammadan 'abduhoo wa rasooluh","And I bear witness that Muhammad is His servant and messenger","এবং সাক্ষ্য দিচ্ছি, মুহাম্মদ তাঁর বান্দা ও রাসূল","और गवाही देता हूँ कि मुहम्मद उसके बंदे और रसूल हैं","اور گواہی دیتا ہوں کہ محمد اس کے بندے اور رسول ہیں"]],
+salam:[["As-salaamu 'alaykum wa rahmatullaah","Peace be on you, and the mercy of Allah","আপনাদের ওপর শান্তি ও আল্লাহর রহমত হোক","आप पर सलाम हो और अल्लाह की रहमत","آپ پر سلام ہو اور اللہ کی رحمت"]],
+qunut:[
+["Rabbanaa aatinaa fid-dunyaa hasanah","Our Lord, give us good in this world","হে আমাদের রব, আমাদের দুনিয়াতে কল্যাণ দাও","ऐ हमारे रब, हमें दुनिया में भलाई दे","اے ہمارے رب، ہمیں دنیا میں بھلائی دے"],
+["Wa fil-aakhirati hasanah","And good in the next life","এবং আখিরাতেও কল্যাণ দাও","और आख़िरत में भी भलाई दे","اور آخرت میں بھی بھلائی دے"],
+["Wa qinaa 'azaaban-naar","And save us from the punishment of the Fire","এবং আমাদের আগুনের শাস্তি থেকে বাঁচাও","और हमें आग के अज़ाब से बचा","اور ہمیں آگ کے عذاب سے بچا"]],
+bism:[["Bismillaah","In the name of Allah","আল্লাহর নামে","अल्लाह के नाम से","اللہ کے نام سے"]],
+taawwuz:[["A'oozu billaahi minash-shaytaanir-rajeem","I seek refuge with Allah from Satan, the rejected","আমি বিতাড়িত শয়তান থেকে আল্লাহর আশ্রয় চাই","मैं अल्लाह की पनाह चाहता हूँ शैतान मरदूद से","میں اللہ کی پناہ چاہتا ہوں شیطان مردود سے"]],
+hamdan:[["Hamdan kaseeran tayyiban mubaarakan feeh","Praise that is plentiful, pure and blessed","এমন প্রশংসা, যা প্রচুর, পবিত্র ও বরকতময়","ऐसी तारीफ़ जो बहुत ज़्यादा, पाक और बरकत वाली हो","ایسی تعریف جو بہت زیادہ، پاکیزہ اور بابرکت ہو"]],
+ighfir:[["Rabbighfir lee","My Lord, forgive me","হে আমার রব, আমাকে ক্ষমা করো","ऐ मेरे रब, मुझे बख़्श दे","اے میرے رب، مجھے بخش دے"]],
+masura:[
+["Allaahumma innee zalamtu nafsee zulman kaseeraa","O Allah, I have wronged myself greatly","হে আল্লাহ, আমি নিজের ওপর অনেক জুলুম করেছি","ऐ अल्लाह, मैंने अपने ऊपर बहुत ज़ुल्म किया","اے اللہ، میں نے اپنے اوپر بہت ظلم کیا"],
+["Wa laa yaghfiruz-zunooba illaa ant","And no one forgives sins except You","আর তুমি ছাড়া কেউ গুনাহ মাফ করতে পারে না","और तेरे सिवा कोई गुनाह माफ़ नहीं कर सकता","اور تیرے سوا کوئی گناہ معاف نہیں کر سکتا"],
+["Faghfir lee maghfiratam-min 'indika warhamnee","So forgive me with forgiveness from You, and have mercy on me","তাই তোমার পক্ষ থেকে আমাকে ক্ষমা করো এবং আমার ওপর রহম করো","तो अपनी तरफ़ से मुझे बख़्श दे और मुझ पर रहम कर","پس اپنی طرف سے مجھے بخش دے اور مجھ پر رحم فرما"],
+["Innaka antal-Ghafoorur-Raheem","You are the Most Forgiving, the Most Merciful","নিশ্চয়ই তুমি অতি ক্ষমাশীল, অতি দয়ালু","बेशक तू ही बख़्शने वाला, रहम करने वाला है","بے شک تو ہی بخشنے والا، رحم کرنے والا ہے"]],
+qunoot:[
+["Allaahumma innaa nasta'eenuka wa nastaghfiruk","O Allah, we ask for Your help and Your forgiveness","হে আল্লাহ, আমরা তোমার সাহায্য ও ক্ষমা চাই","ऐ अल्लाह, हम तुझसे मदद और माफ़ी माँगते हैं","اے اللہ، ہم تجھ سے مدد اور بخشش مانگتے ہیں"],
+["Wa nu'minu bika wa natawakkalu 'alayk","We believe in You and rely on You","আমরা তোমার ওপর ঈমান রাখি ও ভরসা করি","हम तुझ पर ईमान रखते हैं और तुझ पर भरोसा करते हैं","ہم تجھ پر ایمان رکھتے ہیں اور تجھ پر بھروسا کرتے ہیں"],
+["Wa nusnee 'alaykal-khayr","We praise You for all good","আমরা তোমার উত্তম প্রশংসা করি","हम तेरी अच्छी तारीफ़ करते हैं","ہم تیری اچھی تعریف کرتے ہیں"],
+["Wa nashkuruka wa laa nakfuruk","We thank You and are not ungrateful to You","আমরা তোমার শোকর করি, অকৃতজ্ঞ হই না","हम तेरा शुक्र करते हैं और नाशुक्री नहीं करते","ہم تیرا شکر کرتے ہیں اور ناشکری نہیں کرتے"],
+["Wa nakhla'u wa natruku mai-yafjuruk","We part from and leave whoever disobeys You","যে তোমার অবাধ্য হয়, আমরা তাকে ত্যাগ করি","जो तेरी नाफ़रमानी करे, हम उससे अलग होते और उसे छोड़ते हैं","جو تیری نافرمانی کرے ہم اس سے الگ ہوتے اور اسے چھوڑتے ہیں"],
+["Allaahumma iyyaaka na'budu wa laka nusallee wa nasjud","O Allah, You alone we worship; to You we pray and bow down","হে আল্লাহ, আমরা শুধু তোমারই ইবাদত করি, তোমারই জন্য নামাজ পড়ি ও সিজদা করি","ऐ अल्लाह, हम तेरी ही इबादत करते हैं, तेरे ही लिए नमाज़ पढ़ते और सजदा करते हैं","اے اللہ، ہم تیری ہی عبادت کرتے ہیں، تیرے ہی لیے نماز پڑھتے اور سجدہ کرتے ہیں"],
+["Wa ilayka nas'aa wa nahfid","To You we hurry, ready to serve","তোমারই দিকে ছুটে আসি ও খেদমতে হাজির হই","तेरी ही तरफ़ दौड़ते हैं और ख़िदमत में हाज़िर होते हैं","تیری ہی طرف دوڑتے ہیں اور خدمت میں حاضر ہوتے ہیں"],
+["Wa narjoo rahmataka wa nakhshaa 'azaabak","We hope for Your mercy and fear Your punishment","তোমার রহমতের আশা করি এবং তোমার শাস্তিকে ভয় করি","तेरी रहमत की उम्मीद रखते हैं और तेरे अज़ाब से डरते हैं","تیری رحمت کی امید رکھتے ہیں اور تیرے عذاب سے ڈرتے ہیں"],
+["Inna 'azaabaka bil-kuffaari mulhiq","Your punishment will surely reach those who reject You","নিশ্চয়ই তোমার শাস্তি অবিশ্বাসীদের ওপর আসবে","बेशक तेरा अज़ाब इनकार करने वालों को पहुँचने वाला है","بے شک تیرا عذاب انکار کرنے والوں کو پہنچنے والا ہے"]],
+istighfar:[["Astaghfirullaah","I ask Allah for forgiveness","আমি আল্লাহর কাছে ক্ষমা চাই","मैं अल्लाह से माफ़ी माँगता हूँ","میں اللہ سے بخشش مانگتا ہوں"]],
+subhan:[["Subhaanallaah","Glory to Allah","আল্লাহ পবিত্র","अल्लाह पाक है","اللہ پاک ہے"]],
+alhamd:[["Alhamdulillaah","All praise is for Allah","সকল প্রশংসা আল্লাহর","सारी तारीफ़ अल्लाह के लिए है","تمام تعریف اللہ کے لیے ہے"]],
+sana:[
+["Subhaanakallaahumma wa bihamdik","Glory and praise to You, O Allah","হে আল্লাহ, তোমার পবিত্রতা ও প্রশংসা ঘোষণা করছি","ऐ अल्लाह, तू पाक है और तेरी ही तारीफ़ है","اے اللہ، تو پاک ہے اور تیری ہی تعریف ہے"],
+["Wa tabaarakasmuk, wa ta'aalaa jadduk","Blessed is Your name, and high is Your majesty","তোমার নাম বরকতময়, তোমার মর্যাদা সর্বোচ্চ","तेरा नाम बरकत वाला है और तेरी शान बुलंद है","تیرا نام برکت والا ہے اور تیری شان بلند ہے"],
+["Wa laa ilaaha ghayruk","And there is no god but You","এবং তুমি ছাড়া কোনো উপাস্য নেই","और तेरे सिवा कोई माबूद नहीं","اور تیرے سوا کوئی معبود نہیں"]],
+durood:[
+["Allaahumma salli 'alaa Muhammadin wa 'alaa aali Muhammad","O Allah, send mercy on Muhammad and the family of Muhammad","হে আল্লাহ, মুহাম্মদ ও তাঁর পরিবারের ওপর রহমত বর্ষণ করো","ऐ अल्लाह, मुहम्मद और उनकी आल पर रहमत भेज","اے اللہ، محمد اور ان کی آل پر رحمت بھیج"],
+["Kamaa sallayta 'alaa Ibraaheema wa 'alaa aali Ibraaheem, innaka Hameedum-Majeed","As You sent mercy on Ibrahim and his family. You are worthy of praise, full of glory","যেমন ইবরাহিম ও তাঁর পরিবারের ওপর করেছ। নিশ্চয়ই তুমি প্রশংসিত, মহিমান্বিত","जैसे तूने इब्राहीम और उनकी आल पर भेजी। बेशक तू तारीफ़ वाला, बुज़ुर्गी वाला है","جیسے تو نے ابراہیم اور ان کی آل پر بھیجی۔ بے شک تو تعریف والا، بزرگی والا ہے"],
+["Allaahumma baarik 'alaa Muhammadin wa 'alaa aali Muhammad","O Allah, bless Muhammad and the family of Muhammad","হে আল্লাহ, মুহাম্মদ ও তাঁর পরিবারকে বরকত দাও","ऐ अल्लाह, मुहम्मद और उनकी आल पर बरकत नाज़िल कर","اے اللہ، محمد اور ان کی آل پر برکت نازل فرما"],
+["Kamaa baarakta 'alaa Ibraaheema wa 'alaa aali Ibraaheem, innaka Hameedum-Majeed","As You blessed Ibrahim and his family. You are worthy of praise, full of glory","যেমন ইবরাহিম ও তাঁর পরিবারকে বরকত দিয়েছ। নিশ্চয়ই তুমি প্রশংসিত, মহিমান্বিত","जैसे तूने इब्राहीम और उनकी आल पर नाज़िल की। बेशक तू तारीफ़ वाला, बुज़ुर्गी वाला है","جیسے تو نے ابراہیم اور ان کی آل پر نازل کی۔ بے شک تو تعریف والا، بزرگی والا ہے"]]
+};
+W.shahada=W.tash.slice(3);
+/* extras: key -> [name, when it is read, importance, note, words] */
+const X={
+sana:["Sana","before Al-Fatiha","y","First rakat only. Read it right after folding your hands.",[["Read once","sana"]]],
+taawwuz:["Ta'awwuz","after Sana, before Bismillah","y","First rakat only.",[["Read once","taawwuz"]]],
+hamdan:["Longer praise","after Rabbanaa lakal hamd","n","",[["Continue with","hamdan"]]],
+ighfir:["Dua between the two sajdas","while sitting","n","",[["Once or more","ighfir"]]],
+finger:["Raise your index finger","during Tashahhud","y","Raise the right index finger at “laa ilaaha” and lower it at “illallaah”.",[]],
+durood:["Durood Sharif","after Tashahhud","y","Strongly recommended. Learn this one first.",[["Read once","durood"]]],
+masura:["Dua Masura","after Durood, before salam","y","",[["Read once","masura"]]],
+qunoot:["Full Dua Qunoot","in place of the short dua","y","Once you know this, read it and leave out the short dua above.",[["Read once","qunoot"]]],
+after:["Zikr after the namaz","once salam is done","n","If Sunnah rakats follow this Fard, you can pray those first.",[["3 times","istighfar"],["33 times","subhan"],["33 times","alhamd"],["34 times","takbir"]]],
+shahada:["Shahada","after finishing odhu","n","",[["Say once","shahada"]]]
+};
+let open=new Set();try{open=new Set(JSON.parse(localStorage.getItem("namaz-extras")||"[]").filter(k=>X[k]))}catch(e){}
+const LANG=[["off","Off"],["en","English"],["bn","বাংলা"],["hi","हिन्दी"],["ur","اردو"]];
+let lang="off";try{const s=localStorage.getItem("namaz-meaning");if(LANG.some(l=>l[0]===s))lang=s}catch(e){}
+
+/* ---------- prayers: key, label, importance, rakats, per table column ---------- */
+const P=[
+["fajr","Fajr","Dawn until sunrise",[["sunnah",2,"y"],["fard",2,"g"]]],
+["zuhr","Zuhr","After midday until Asr",[["sunnah",4,"y"],["fard",4,"g"],["sunnah2",2,"y"],["nafl",2,"n"]]],
+["asr","Asr","Late afternoon until sunset",[["sunnah",4,"n"],["fard",4,"g"]]],
+["maghrib","Maghrib","After sunset until dusk ends",[["fard",3,"g"],["sunnah2",2,"y"],["nafl",2,"n"]]],
+["isha","Isha","Night until dawn",[["sunnah",4,"n"],["fard",4,"g"],["sunnah2",2,"y"],["nafl",2,"n"],["witr",3,"g"],["nafl2",2,"n"]]]];
+const COL=[["sunnah","Sunnah before","Sunnah"],["fard","Fard","Fard"],["sunnah2","Sunnah after","Sunnah"],["nafl","Nafl","Nafl"],["witr","Witr","Witr"],["nafl2","Nafl after Witr","Nafl"]];
+$("rows").innerHTML=P.map(([k,n,t,s])=>`<tr><th scope="row">${n}<small>${t}</small></th>${COL.map(([c,l])=>{const u=s.find(x=>x[0]===c);return u?`<td data-l="${l}"><div class="chips">${Array.from({length:u[1]},(_,i)=>`<a class="c ${u[2]}" href="#${k}-${c}-${i+1}" data-go="${k}-${c}-${i+1}" aria-label="${n} ${l}, rakat ${i+1}">${i+1}</a>`).join("")}</div></td>`:`<td></td>`}).join("")}</tr>`).join("");
+
+/* ---------- drawings ---------- */
+const O="#3b2226",K="#fffdfa",T="#d8c9c1",S="#c88e67",R="#8c2137",B="#2f8fc4";
+const limb=(d,w,f)=>`<path d="${d}" fill="none" stroke="${O}" stroke-width="${w+3}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const dot=(x,y,r,f=S)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${O}" stroke-width="1.500"/>`;
+const front=`${limb("M111 136V166",13,T)}${limb("M129 136V166",13,T)}<path d="M102 173q0-7 9-7t8 7zM121 173q0-7 8-7t9 7z" fill="${S}" stroke="${O}" stroke-width="1.500"/><rect x="114" y="46" width="12" height="14" fill="${S}"/><path d="M103 58Q120 52 137 58L147 142Q120 149 93 142Z" fill="${K}" stroke="${O}" stroke-width="1.500"/><path d="M120 56V82" stroke="${T}" stroke-width="2"/>`;
+const headF=`${dot(106,38,3)}${dot(134,38,3)}${dot(120,37,14)}<path d="M106 33Q107 19 120 19T134 33Q120 28 106 33Z" fill="${R}" stroke="${O}" stroke-width="1.500"/><path d="M115 38v1M125 38v1M117 45q3 1.500 6 0" stroke="${O}" stroke-width="2" stroke-linecap="round" fill="none"/>`;
+/* side head: profile facing right, rotated by a */
+const headS=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-13 1A13 13 0 0 1 12-5L16 2L12 4Q12 13 2 13.500Q-11 13-13 1Z" fill="${S}" stroke="${O}" stroke-width="1.500" stroke-linejoin="round"/><path d="M-13 0Q-14-15 0-15.500Q11-15 12-6Z" fill="${R}" stroke="${O}" stroke-width="1.500"/><path d="M7 0v1.500" stroke="${O}" stroke-width="2" stroke-linecap="round"/><path d="M-4 1q-3 3 0 5" stroke="${O}" fill="none" stroke-width="1.500"/></g>`;
+const arrow=(d,x,y,a)=>`<path d="${d}" fill="none" stroke="var(--link)" stroke-width="3.500" stroke-linecap="round"/><path d="M0 0L-9-5.500V5.500Z" transform="translate(${x} ${y}) rotate(${a})" fill="var(--link)"/>`;
+const down=`${limb("M94 120L104 158",20,K)}${limb("M106 165L68 166",11,T)}${dot(62,167,6)}${limb("M94 122L146 147",28,K)}${limb("M94 122L104 156",17,K)}${headS(171,158,62)}${limb("M144 148L134 160L150 168",9,K)}${dot(157,170,4.500)}`;
+const sit=`${limb("M142 164L88 166",12,T)}${dot(80,167,6)}${headS(112,62,6)}${limb("M102 140L107 92",30,K)}${limb("M102 148L144 156",20,K)}${limb("M108 94L116 124L138 141",10,K)}${dot(146,145,5)}`;
+const back=(x,d)=>`<g transform="translate(${x} 0)"><path d="M-40 170Q-42 148-24 144L-22 104Q0 92 22 104L24 144Q42 148 40 170Z" fill="${K}" stroke="${O}" stroke-width="1.500"/><path d="M-22 108L-25 144M22 108L25 144" stroke="${O}" stroke-width="1.500"/><g transform="scale(${d} 1)">${headS(0,82,0)}${arrow("M-4 50Q14 44 25 55",30,61,52)}</g></g>`;
+const F={
+stand:front+limb("M103 65L94 94L92 118",10,K)+limb("M137 65L146 94L148 118",10,K)+dot(92,126,5)+dot(148,126,5)+headF,
+takbir:front+limb("M104 65L80 80L90 54",10,K)+limb("M136 65L160 80L150 54",10,K)+headF+dot(93,41,6)+dot(147,41,6),
+fold:front+limb("M137 65L148 94L124 109",10,K)+dot(114,111,5)+limb("M103 65L92 94L115 107",10,K)+dot(124,109,5.500)+headF,
+ruku:limb("M92 104L94 164",16,T)+`<path d="M84 173q0-9 10-9q16 1 18 9z" fill="${S}" stroke="${O}" stroke-width="1.500"/>`+limb("M92 98L93 130",24,K)+headS(178,90,58)+limb("M93 94L150 92",29,K)+limb("M148 97L104 128",10,K)+dot(99,132,5.500),
+sajda:down,sit,
+tash:sit+`<g class="fg">${limb("M148 142L157 129",3.5,S)}<circle cx="155" cy="134" r="17" fill="none" stroke="var(--link)" stroke-width="2.500"/></g>`,
+salam:back(62,-1)+back(178,1),
+up:sit+arrow("M182 128V62",182,54,-90)
+};
+const scene=`<g class="scene"><path d="M42 170V88Q42 34 120 8Q198 34 198 88V170Z" fill="var(--arch)"/><path d="M14 172H226L236 188H4Z" fill="${R}"/><path d="M28 177H212L217 183H23Z" fill="none" stroke="#f0c9a8" stroke-width="1.500"/><path d="M4 188v5M14 188v5M24 188v5M216 188v5M226 188v5M236 188v5" stroke="${R}" stroke-width="2"/></g>`;
+const txt=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">${t}</text>`;
+const pic=(k,alt)=>`<svg viewBox="0 0 240 200" role="img" aria-label="${alt}">${scene}${F[k]}${k==="salam"?txt(62,32,"2. Left")+txt(178,32,"1. Right"):""}</svg>`;
+$("row").innerHTML=["takbir","fold","ruku","sajda","sit"].map(k=>`<svg viewBox="40 10 160 165">${F[k]}</svg>`).join("");
+
+/* odhu drawings: blue marks the part to wash */
+const drops=a=>a.map(([x,y])=>`<path d="M${x} ${y}q8 11 0 16q-8-5 0-16" fill="${B}"/>`).join("");
+const armP="M66 42L76 138L160 116",fing=f=>["M166 106L212 88","M170 112L220 102","M170 119L218 116","M167 125L209 129","M158 106L176 80"].map(d=>limb(d,9,f)).join("");
+const hand=f=>fing(f)+`<ellipse cx="163" cy="115" rx="19" ry="17" transform="rotate(-14 163 115)" fill="${f}"/>`;
+const bust=x=>`<path d="M44 200Q46 160 98 152H142Q194 160 196 200Z" fill="${K}" stroke="${O}" stroke-width="2"/><path d="M103 126V154Q120 168 137 154V126Z" fill="${S}" stroke="${O}" stroke-width="2"/><ellipse cx="78" cy="88" rx="7" ry="12" fill="${S}" stroke="${O}" stroke-width="2"/><ellipse cx="162" cy="88" rx="7" ry="12" fill="${S}" stroke="${O}" stroke-width="2"/><path d="M80 74Q80 30 120 30T160 74V94Q156 142 120 144Q84 142 80 94Z" fill="${x==="face"?B:S}" stroke="${O}" stroke-width="2"/><path d="M79 78Q74 22 120 20Q166 22 161 78Q152 52 120 52T79 78Z" fill="${x==="head"?B:"#33211f"}" stroke="${O}" stroke-width="2"/><path d="M98 76q7-5 14 0M128 76q7-5 14 0M105 85v2M135 85v2" stroke="${O}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M120 84L113 106Q120 112 127 106Z" fill="${x==="nose"||x==="face"?B:S}" stroke="${O}" stroke-width="2" stroke-linejoin="round"/>${x==="mouth"?`<ellipse cx="120" cy="124" rx="15" ry="8" fill="${B}" stroke="${O}" stroke-width="2"/>`:`<path d="M108 122q12 8 24 0" stroke="${O}" stroke-width="3" fill="none" stroke-linecap="round"/>`}`;
+const A={
+hands:limb(armP,28,S)+hand(B)+limb("M62 14L66 50",42,K)+drops([[186,40],[206,50],[166,48]]),
+mouth:bust("mouth"),nose:bust("nose"),face:bust("face")+drops([[52,60],[190,60],[46,96],[196,96]]),
+arms:limb(armP,28,S)+limb("M73 112L76 138L160 116",28,B)+hand(B)+limb("M62 14L66 50",42,K)+drops([[126,62],[146,50],[110,48]]),
+head:bust("head")+arrow("M62 46Q80 10 118 8",126,8,0),
+feet:limb("M92 4V96",38,S)+`<path d="M72 102H111Q112 128 140 138L186 152Q204 160 198 174H80Q66 172 70 148Z" fill="${B}" stroke="${O}" stroke-width="2" stroke-linejoin="round"/><circle cx="96" cy="126" r="8" fill="none" stroke="${O}" stroke-width="2"/><path d="M180 152q-4 8 2 12M168 148q-4 8 1 12" stroke="${O}" stroke-width="2" fill="none"/>`+limb("M92 -10V40",50,T)+drops([[150,84],[172,96],[194,112]])
+};
+const ODHU=[
+["hands","Wash both hands","To the wrists, 3 times. Right hand first.","y",[["Before you begin","bism"]]],
+["mouth","Rinse your mouth","3 times.","y"],
+["nose","Rinse your nose","Draw in a little water and clear it, 3 times.","y"],
+["face","Wash your whole face","Hairline to chin, ear to ear. Once is the minimum, 3 times is sunnah.","g"],
+["arms","Wash both arms","Fingertips up to and including the elbows. Right arm first. Once is the minimum, 3 times is sunnah.","g"],
+["head","Wipe your head","Pass wet hands over your head once. At least a quarter is required, the whole head is sunnah. Then wipe your ears.","g"],
+["feet","Wash both feet","Up to and including the ankles, and between the toes. Right foot first. Once is the minimum, 3 times is sunnah.","g",["shahada"]]];
+
+/* ---------- steps of one rakat ---------- */
+const build=(wn,cn,c,r,total)=>{
+ const s=[],fardLate=c==="fard"&&r>2,last=r===total,tk=w=>[w,"takbir"];
+ if(r===1){
+  s.push(["stand","Stand facing the Qibla",`Intend in your heart: “I am praying ${total} rakat ${c==="witr"?"Witr":wn+" "+cn}.” You do not need to say it aloud.`,[]]);
+  s.push(["takbir","Raise your hands","Men: to the ears. Women: to the shoulders. The namaz has now begun.",[["Say once","takbir"]]]);
+ }
+ s.push(["fold",r===1?"Fold your hands and recite":"Stand, fold your hands and recite","Right hand over left. Men: below the navel. Women: on the chest. Look at the place of sajda.",[...(r===1?["sana","taawwuz"]:[]),["Surah Al-Fatiha","fatiha"]]]);
+ if(!fardLate)s.push(["fold","Stay standing and recite a short surah",r===1?"This is the shortest surah in the Quran.":"Only four short lines.",[r===1?["Surah Al-Kawthar","kawthar"]:["Surah Al-Ikhlas","ikhlas"]]]);
+ if(c==="witr"&&last){
+  s.push(["takbir","Raise your hands again","This happens only in the last rakat of Witr.",[["Say once","takbir"]]]);
+  s.push(["fold","Fold your hands and make dua","Any dua fulfils this. This short one is enough until you learn Dua Qunoot.",[["Dua","qunut"],"qunoot"]]);
+ }
+ s.push(["ruku","Bow (ruku)","Hands on knees, back flat. Be still.",[tk("While bending"),["While bowing: once is enough, 3 times is sunnah","ruku"]]]);
+ s.push(["stand","Stand up straight","Arms at your sides. Be still for a moment.",[["While rising","rise"],["Once upright","hamd"],"hamdan"]]);
+ const sj=["While sajda: once is enough, 3 times is sunnah","sajda"];sj[0]="In sajda: once is enough, 3 times is sunnah";
+ s.push(["sajda","First sajda","Forehead, nose, both palms, knees and toes touch the ground.",[tk("While going down"),sj]]);
+ s.push(["sit","Sit up","Hands on thighs. Be still for a moment.",[tk("While rising"),"ighfir"]]);
+ s.push(["sajda","Second sajda","Same as the first.",[tk("While going down"),sj]]);
+ if(r===2||last)s.push(["tash",last?"Sit for the final time":"Sit","Hands on thighs, look at your lap.",[tk("While rising"),["Tashahhud (At-tahiyyat)","tash"],"finger",...(last?["durood","masura"]:[])]]);
+ if(last)s.push(["salam","Turn your head right, then left","This ends the namaz. The drawing shows you from behind.",[["Say once to each side","salam"],...(c==="fard"?["after"]:[])]]);
+ else s.push(["up",`Stand up for rakat ${r+1}`,"",[tk("While rising")]]);
+ return s;
+};
+const words=k=>W[k].map(l=>{const i=LANG.findIndex(x=>x[0]===lang);return `<div class="ln">${l[0]}${i>0?`<small lang="${lang}" dir="${lang==="ur"?"rtl":"ltr"}">${l[i]}</small>`:""}</div>`}).join("");
+const extra=k=>{const [n,w,g,note,a]=X[k],o=open.has(k);return `<button class="ex" type="button" data-x="${k}" aria-expanded="${o}" aria-controls="x-${k}"><i class="${g}"></i><span>${n} <small>${w}</small></span></button><div class="xp" id="x-${k}" ${o?"":"hidden"}>${note?`<p>${note}</p>`:""}${says(a)}</div>`};
+const says=a=>(a||[]).map(e=>typeof e==="string"?extra(e):(([w,k])=>`<div class="say"><div class="when">${w}</div>${words(k)}</div>`)(e)).join("");
+const li=(i,t,tag,how,w,p)=>`<li><div class="h"><b>${i+1}</b><h3>${t}${tag}</h3>${how?`<p>${how}</p>`:""}</div><div class="p">${p}</div>${w?`<div class="w">${w}</div>`:""}</li>`;
+const link=(id,t,cls="")=>`<a href="#${id}" data-go="${id}" class="${cls}">${t}</a>`;
+
+let cur="fajr-fard-1";
+const sync=()=>{
+ const b=[...document.querySelectorAll("#steps [data-x]")];
+ b.forEach(x=>{const o=open.has(x.dataset.x);x.setAttribute("aria-expanded",o);$("x-"+x.dataset.x).hidden=!o});
+ $("steps").classList.toggle("finger",open.has("finger"));
+ const every=b.every(x=>open.has(x.dataset.x));
+ $("all").setAttribute("aria-expanded",every);$("all").lastChild.textContent=every?"Hide all extras":"Show all extras";
+};
+const keep=()=>{try{localStorage.setItem("namaz-extras",JSON.stringify([...open]))}catch(e){}sync()};
+const parse=id=>{const [k,c,r]=id.split("-"),p=P.find(x=>x[0]===k),u=p&&p[3].find(x=>x[0]===c);return u&&+r>=1&&+r<=u[1]?{k,c,r:+r,p,u,col:COL.find(x=>x[0]===c)}:null};
+const render=()=>{
+ document.querySelectorAll("#rows .c").forEach(a=>a.dataset.go===cur?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"));
+ if(cur==="odhu"){
+  $("vt").textContent="Odhu";$("vs").textContent="Do these in order. The four green steps are the absolute minimum. Odhu lasts until it breaks: using the toilet, passing wind, flowing blood or sleeping lying down.";
+  $("tabs").innerHTML="";
+  $("steps").innerHTML=ODHU.map(([k,t,h,g,w],i)=>li(i,t,`<span class="tag ${g}">${g==="g"?"Mandatory":"Sunnah"}</span>`,h,says(w),`<svg viewBox="0 0 240 200" role="img" aria-label="${t}: the part to wash is blue">${A[k]}</svg>`)).join("");
+  $("next").innerHTML=link("fajr-fard-1","Go to Fajr Fard, rakat 1","go")+link("table","Back to table");
+ }else{
+  const {k,c,r,p,u,col}=parse(cur),n=u[1];
+  $("vt").textContent=`${p[1]} ${col[1]}: rakat ${r} of ${n}`;
+  $("vs").textContent=r===1?"Read the words, copy the position. Tap + to add an extra, − to hide it.":r===n?"This is the last rakat. It ends with salam.":"Carry on from the previous rakat without a break.";
+  $("tabs").innerHTML="<b>Rakat</b>"+Array.from({length:n},(_,i)=>`<a class="c ${u[2]}" href="#${k}-${c}-${i+1}" data-go="${k}-${c}-${i+1}" aria-label="Rakat ${i+1}" ${i+1===r?'aria-current="true"':""}>${i+1}</a>`).join("");
+  $("steps").innerHTML=build(p[1],col[2],c,r,n).map(([f,t,h,w],i)=>li(i,t,"",h,says(w),pic(f,t))).join("");
+  $("next").innerHTML=(r<n?link(`${k}-${c}-${r+1}`,`Next: rakat ${r+1}`,"go"):"")+(r>1?link(`${k}-${c}-${r-1}`,`Previous: rakat ${r-1}`):"")+link("table",r===n?"Namaz complete. Back to table":"Back to table",r===n?"go":"");
+ }
+ sync();
+};
+const calm=matchMedia("(prefers-reduced-motion:reduce)");
+const jump=el=>el.scrollIntoView({behavior:calm.matches?"auto":"smooth",block:"start"});
+const go=id=>{
+ if(id==="table"){jump($("table"));return}
+ if(id!=="odhu"&&!parse(id))return;
+ cur=id;render();
+ if(location.hash!=="#"+id)try{history.pushState(null,"","#"+id)}catch(e){}
+ $("vt").focus({preventScroll:true});jump($("view"));
+};
+$("steps").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(!b)return;const k=b.dataset.x;open.has(k)?open.delete(k):open.add(k);keep()});
+$("all").addEventListener("click",()=>{const ks=[...document.querySelectorAll("#steps [data-x]")].map(b=>b.dataset.x),every=ks.every(k=>open.has(k));ks.forEach(k=>every?open.delete(k):open.add(k));keep()});
+document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();go(a.dataset.go)}});
+const fromHash=()=>{const h=location.hash.slice(1);if(h&&h!==cur)go(h)};
+addEventListener("hashchange",fromHash);addEventListener("popstate",fromHash);
+$("seg").innerHTML=LANG.map(([k,n])=>`<label lang="${k==="off"?"en":k}"><input type="radio" name="meaning" id="m-${k}" value="${k}" ${k===lang?"checked":""}>${n}</label>`).join("");
+$("seg").addEventListener("change",e=>{lang=e.target.value;try{localStorage.setItem("namaz-meaning",lang)}catch(x){}render()});
+render();fromHash();
+}
+</script>
+</body></html>
